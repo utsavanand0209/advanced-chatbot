@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Support Chatbot</title>
+    <style>
+        body { font-family: sans-serif; }
+    </style>
+</head>
+<body>
+    <h1>Welcome to our Support Page!</h1>
+    <p>Click the chat icon in the bottom right to talk to our support bot.</p>
+
+    <div
+      id="webchat"
+      ></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/rasa-webchat@1.x.x/lib/index.js"></script>
+    <script>
+      WebChat.default.init({
+        selector: "#webchat",
+        initPayload: "/greet", // Start the conversation with a greeting
+        customData: {"language": "en"}, // You can pass custom data
+        socketUrl: "http://localhost:5005", // The URL of your running Rasa server
+        title: "Support Bot",
+        subtitle: "Ask me about your order",
+      })
+    </script>
+
+</body>
+</html>

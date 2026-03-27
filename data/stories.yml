@@ -1,0 +1,23 @@
+# data/stories.yml
+version: "3.1"
+
+stories:
+- story: Happy path - user provides order ID immediately
+  steps:
+  - intent: check_order_status
+    entities:
+    - order_id: "123-ABC"
+  - slot_was_set:
+    - order_id: "123-ABC"
+  - action: action_check_order_status # Call our custom Python code
+
+- story: Happy path - bot has to ask for order ID
+  steps:
+  - intent: check_order_status
+  - action: utter_ask_order_id
+  - intent: inform
+    entities:
+    - order_id: "XYZ-987"
+  - slot_was_set:
+    - order_id: "XYZ-987"
+  - action: action_check_order_status # Call our custom Python code

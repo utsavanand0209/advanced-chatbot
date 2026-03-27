@@ -1,0 +1,12 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Rasa artifacts
+.rasa/
+models/*.tar.gz
+
+# OS
+.DS_Store

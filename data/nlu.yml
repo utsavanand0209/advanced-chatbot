@@ -1,0 +1,27 @@
+# data/nlu.yml
+version: "3.1"
+
+nlu:
+- intent: greet
+  examples: |
+    - hey
+    - hello
+    - hi
+
+- intent: goodbye
+  examples: |
+    - bye
+    - goodbye
+
+- intent: check_order_status
+  examples: |
+    - What's the status of my order?
+    - Where is my stuff?
+    - Can you check on order number [123-ABC](order_id)?
+    - I want to track my package
+    - check status for [XYZ-987](order_id)
+
+- intent: inform
+  examples: |
+    - it's [54321](order_id)
+    - the order id is [999-BCA](order_id)

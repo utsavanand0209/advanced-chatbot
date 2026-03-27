@@ -1,0 +1,42 @@
+# domain.yml
+version: "3.1"
+
+intents:
+  - greet
+  - goodbye
+  - check_order_status
+  - inform
+
+entities:
+  - order_id
+
+# Slots are the bot's memory. We need one to store the order_id.
+slots:
+  order_id:
+    type: text
+    influence_conversation: true
+    mappings:
+      - type: from_entity
+        entity: order_id
+
+# These are the things the bot can say.
+responses:
+  utter_greet:
+  - text: "Hello! I am your friendly support bot. How can I help you today?"
+
+  utter_goodbye:
+  - text: "Goodbye!"
+
+  utter_ask_order_id:
+  - text: "Of course! What is your order ID?"
+
+  utter_please_rephrase:
+  - text: "I'm sorry, I didn't quite understand. Could you rephrase?"
+
+# This is where we register our custom Python code.
+actions:
+  - action_check_order_status
+
+session_config:
+  session_expiration_time: 60
+  carry_over_slots_to_new_session: true
